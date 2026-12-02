@@ -26,17 +26,48 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Hiragino Sans", "PingFang SC", "PingFang TC", sans-serif;
       background: var(--bg);
       color: var(--ink);
       line-height: 1.7;
-      padding: 40px 20px 72px;
+      padding: 36px 20px 72px;
     }
     main { max-width: 720px; margin: 0 auto; }
-    nav { margin-bottom: 28px; font-size: 14px; }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+    nav { font-size: 14px; }
     nav a { color: var(--accent); text-decoration: none; margin-right: 16px; }
+    .lang-switch {
+      display: inline-flex;
+      gap: 4px;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 999px;
+      padding: 3px;
+    }
+    .lang-switch button {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-switch button.active {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
     h1 { font-size: 30px; letter-spacing: -0.02em; margin: 0 0 6px; }
-    .meta { font-size: 13px; color: var(--muted); margin-bottom: 28px; }
+    .meta { font-size: 13px; color: var(--muted); margin-bottom: 24px; }
     h2 { font-size: 18px; margin: 28px 0 10px; }
     p, li { font-size: 15px; color: var(--ink); }
     ul { padding-left: 20px; }
@@ -48,81 +79,183 @@
       margin: 20px 0;
       font-size: 15px;
     }
-    hr { border: none; border-top: 1px solid var(--hairline); margin: 40px 0; }
     a { color: var(--accent); }
+    [data-lang] { display: none; }
+    [data-lang].active { display: block; }
   </style>
 </head>
 <body>
   <main>
-    <nav>
-      <a href="./index.html">← SceneShift</a>
-      <a href="./support.html">Support</a>
-      <a href="#zh">中文版</a>
-    </nav>
-
-    <h1>Privacy Policy</h1>
-    <div class="meta">Effective Date: December 2, 2026 · App: SceneShift (iOS)</div>
-
-    <div class="callout">
-      <strong>Short version:</strong> SceneShift works 100% on your device. We do not require an account, we do not run servers that store your usage data, and we do not collect, sell, or share your personal information.
+    <div class="topbar">
+      <nav>
+        <a href="./index.html">← SceneShift</a>
+        <a href="./support.html">Support</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-set-lang="en">EN</button>
+        <button type="button" data-set-lang="zh-Hans">简中</button>
+        <button type="button" data-set-lang="zh-Hant">繁中</button>
+        <button type="button" data-set-lang="ja">日本語</button>
+      </div>
     </div>
 
-    <h2>1. Data We Do Not Collect</h2>
-    <p>SceneShift does not collect personally identifiable information, browsing history, app usage telemetry, analytics, or advertising identifiers. No third-party tracking or advertising SDKs are embedded in the app.</p>
+    <article data-lang="en" class="active">
+      <h1>Privacy Policy</h1>
+      <div class="meta">Effective Date: December 2, 2026 · App: SceneShift (iOS)</div>
+      <div class="callout">
+        <strong>Short version:</strong> SceneShift works 100% on your device. We do not require an account, we do not run servers that store your usage data, and we do not collect, sell, or share your personal information.
+      </div>
+      <h2>1. Data We Do Not Collect</h2>
+      <p>SceneShift does not collect personally identifiable information, browsing history, app usage telemetry, analytics, or advertising identifiers. No third-party tracking or advertising SDKs are embedded in the app.</p>
+      <h2>2. On-Device Permissions &amp; How They Are Used</h2>
+      <ul>
+        <li><strong>Screen Time (Family Controls / Managed Settings / Device Activity):</strong> Used locally through Apple's privacy-preserving frameworks to apply daily time limits and shields to apps and categories you choose. Apple provides opaque tokens; SceneShift never uploads your app selections or usage records off your device.</li>
+        <li><strong>Safari Web Extension:</strong> Tracks active time only for the websites you explicitly add, solely on your device, to share one daily allowance with your selected apps. Your browsing history is never transmitted to any server.</li>
+        <li><strong>Camera (Look Far 5s &amp; Room Barcode):</strong> Used strictly in real-time memory to measure optical focus distance (Look Far 5s) or verify a local barcode. No photos or videos are ever captured, saved to your photo library, or transmitted.</li>
+        <li><strong>Motion &amp; Fitness (Walk 100 Steps):</strong> Used locally via Apple CoreMotion to count steps during a walking unlock ritual. Step counts remain on your device.</li>
+        <li><strong>Notifications:</strong> Used locally for 1-tap unlock prompts from shielded apps and optional local trial-end reminders.</li>
+      </ul>
+      <h2>3. Local Storage</h2>
+      <p>Your settings, selected rules, and discipline streak records are stored solely on your iPhone inside the app's local App Group container so that the main app, Screen Time extensions, Widgets, and Safari extension stay in sync. Deleting the app removes this local data.</p>
+      <h2>4. Subscriptions &amp; Payments</h2>
+      <p>All subscriptions and lifetime purchases are processed exclusively by Apple through the App Store (StoreKit). SceneShift does not have access to your credit card or Apple Account billing details. You can manage or cancel subscriptions anytime in your iPhone's Apple Account settings.</p>
+      <h2>5. Children's Privacy</h2>
+      <p>Because SceneShift does not collect personal data from any user, we do not knowingly collect personal information from children.</p>
+      <h2>6. Changes to This Policy</h2>
+      <p>If we update this Privacy Policy in the future, we will revise the effective date above and publish the updated version at this URL.</p>
+      <h2>7. Contact</h2>
+      <p>If you have any questions about this Privacy Policy, please contact us at <a href="mailto:wwt990831@gmail.com">wwt990831@gmail.com</a>.</p>
+    </article>
 
-    <h2>2. On-Device Permissions &amp; How They Are Used</h2>
-    <ul>
-      <li><strong>Screen Time (Family Controls / Managed Settings / Device Activity):</strong> Used locally through Apple's privacy-preserving frameworks to apply daily time limits and shields to apps and categories you choose. Apple provides opaque tokens; SceneShift never uploads your app selections or usage records off your device.</li>
-      <li><strong>Safari Web Extension:</strong> Tracks active time only for the websites you explicitly add, solely on your device, to share one daily allowance with your selected apps. Your browsing history is never transmitted to any server.</li>
-      <li><strong>Camera (Look Far 5s &amp; Room Barcode):</strong> Used strictly in real-time memory to measure optical focus distance (Look Far 5s) or verify a local barcode. No photos or videos are ever captured, saved to your photo library, or transmitted.</li>
-      <li><strong>Motion &amp; Fitness (Walk 100 Steps):</strong> Used locally via Apple CoreMotion to count steps during a walking unlock ritual. Step counts remain on your device.</li>
-      <li><strong>Notifications:</strong> Used locally for 1-tap unlock prompts from shielded apps and optional local trial-end reminders.</li>
-    </ul>
+    <article data-lang="zh-Hans">
+      <h1>隐私政策</h1>
+      <div class="meta">生效日期：2026 年 12 月 2 日 · 应用：SceneShift（iOS）</div>
+      <div class="callout">
+        <strong>简而言之：</strong>SceneShift 100% 在你的 iPhone 本地运行。无需注册账号，不上传你的屏幕使用记录，不接入任何第三方广告或追踪 SDK，也不会收集、出售或共享你的个人信息。
+      </div>
+      <h2>1. 我们不收集的数据</h2>
+      <p>SceneShift 不收集个人身份信息、浏览历史、应用使用遥测数据或广告标识符，也没有任何云端服务器保存你的个人行为数据。</p>
+      <h2>2. 本地权限说明</h2>
+      <ul>
+        <li><strong>屏幕使用时间（Family Controls）：</strong>仅在本地调用 Apple 系统框架，对你自主选择的应用和分类执行每日限额与锁定。你的选择与记录不会离开设备。</li>
+        <li><strong>Safari 网页扩展：</strong>仅在本地统计你主动添加的受限网站使用时长，并与受限应用共享每日额度，不会上传任何浏览记录。</li>
+        <li><strong>相机（远眺 5 秒 / 房间条码）：</strong>仅在本地内存中实时读取光学对焦距离或识别条码，绝不拍摄、保存或上传任何照片或视频。</li>
+        <li><strong>运动与健身（步行 100 步）：</strong>仅在本地通过 CoreMotion 统计解锁仪式期间的步数，不上传任何健康或运动数据。</li>
+        <li><strong>通知：</strong>仅用于本地推送快捷解锁提示与可选的试用结束前本地提醒。</li>
+      </ul>
+      <h2>3. 本地数据存储</h2>
+      <p>你的配置、限额规则与打卡记录仅保存在你设备的本地 App Group 容器中，用于在主应用、屏幕使用时间扩展、小组件与 Safari 扩展之间同步。卸载应用即可清除全部本地数据。</p>
+      <h2>4. 订阅与支付</h2>
+      <p>所有订阅与买断交易均由 Apple App Store（StoreKit）直接处理，我们无法获取你的银行卡或 Apple 账户支付信息。你可随时在 iPhone 的 Apple 账户设置中管理或取消订阅。</p>
+      <h2>5. 儿童隐私</h2>
+      <p>由于 SceneShift 不收集任何用户的个人数据，我们也不会收集儿童的个人信息。</p>
+      <h2>6. 政策更新</h2>
+      <p>如本隐私政策未来有更新，我们将在本页面更新生效日期并发布最新内容。</p>
+      <h2>7. 联系我们</h2>
+      <p>如对本隐私政策有任何疑问，请发邮件至：<a href="mailto:wwt990831@gmail.com">wwt990831@gmail.com</a>。</p>
+    </article>
 
-    <h2>3. Local Storage</h2>
-    <p>Your settings, selected rules, and discipline streak records are stored solely on your iPhone inside the app's local App Group container so that the main app, Screen Time extensions, Widgets, and Safari extension stay in sync. Deleting the app removes this local data.</p>
+    <article data-lang="zh-Hant">
+      <h1>隱私權政策</h1>
+      <div class="meta">生效日期：2026 年 12 月 2 日 · 應用程式：SceneShift（iOS）</div>
+      <div class="callout">
+        <strong>簡而言之：</strong>SceneShift 100% 在你的 iPhone 本機運行。無需註冊帳號，不上傳你的螢幕使用紀錄，不嵌入任何第三方廣告或追蹤 SDK，也不會收集、出售或共享你的個人資訊。
+      </div>
+      <h2>1. 我們不收集的資料</h2>
+      <p>SceneShift 不收集個人識別資訊、瀏覽紀錄、應用程式使用遙測資料或廣告識別碼，也沒有任何雲端伺服器儲存你的個人行為資料。</p>
+      <h2>2. 本機權限說明</h2>
+      <ul>
+        <li><strong>螢幕使用時間（Family Controls）：</strong>僅在本機呼叫 Apple 系統框架，對你自行選擇的 App 與分類執行每日額度與鎖定。你的選擇與紀錄不會離開裝置。</li>
+        <li><strong>Safari 網頁擴充功能：</strong>僅在本機統計你主動新增的受限網站使用時長，並與受限 App 共用每日額度，不會上傳任何瀏覽紀錄。</li>
+        <li><strong>相機（遠眺 5 秒 / 房間條碼）：</strong>僅在本機記憶體中即時讀取光學對焦距離或辨識條碼，絕不拍攝、儲存或上傳任何照片或影片。</li>
+        <li><strong>動作與健身（步行 100 步）：</strong>僅在本機透過 CoreMotion 統計解鎖儀式期間的步數，不上傳任何健康或運動資料。</li>
+        <li><strong>通知：</strong>僅用於本機推播快捷解鎖提示與可選的試用結束前本機提醒。</li>
+      </ul>
+      <h2>3. 本機資料儲存</h2>
+      <p>你的設定、額度規則與打卡紀錄僅儲存在你裝置的本機 App Group 容器中，用於在主應用程式、螢幕使用時間擴充功能、小工具與 Safari 擴充功能之間同步。解除安裝應用程式即可清除全部本機資料。</p>
+      <h2>4. 訂閱與付款</h2>
+      <p>所有訂閱與買斷交易均由 Apple App Store（StoreKit）直接處理，我們無法取得你的信用卡或 Apple 帳號付款資訊。你可隨時在 iPhone 的 Apple 帳號設定中管理或取消訂閱。</p>
+      <h2>5. 兒童隱私</h2>
+      <p>由於 SceneShift 不收集任何使用者的個人資料，我們也不會收集兒童的個人資訊。</p>
+      <h2>6. 政策更新</h2>
+      <p>如本隱私權政策日後有更新，我們會在此頁面更新生效日期並發布最新內容。</p>
+      <h2>7. 聯絡我們</h2>
+      <p>如對本隱私權政策有任何疑問，請寄信至：<a href="mailto:wwt990831@gmail.com">wwt990831@gmail.com</a>。</p>
+    </article>
 
-    <h2>4. Subscriptions &amp; Payments</h2>
-    <p>All subscriptions and lifetime purchases are processed exclusively by Apple through the App Store (StoreKit). SceneShift does not have access to your credit card or Apple Account billing details. You can manage or cancel subscriptions anytime in your iPhone's Apple Account settings.</p>
-
-    <h2>5. Children's Privacy</h2>
-    <p>Because SceneShift does not collect personal data from any user, we do not knowingly collect personal information from children.</p>
-
-    <h2>6. Changes to This Policy</h2>
-    <p>If we update this Privacy Policy in the future, we will revise the effective date above and publish the updated version at this URL.</p>
-
-    <h2>7. Contact</h2>
-    <p>If you have any questions about this Privacy Policy, please contact us at <a href="mailto:wwt990831@gmail.com">wwt990831@gmail.com</a>.</p>
-
-    <hr id="zh">
-
-    <h1>隐私政策</h1>
-    <div class="meta">生效日期：2026 年 12 月 2 日 · 应用：SceneShift（iOS）</div>
-
-    <div class="callout">
-      <strong>简而言之：</strong>SceneShift 100% 在你的 iPhone 本地运行。无需注册账号，不上传你的屏幕使用记录，不接入任何第三方广告或追踪 SDK，也不会收集、出售或共享你的个人信息。
-    </div>
-
-    <h2>1. 我们不收集的数据</h2>
-    <p>SceneShift 不收集个人身份信息、浏览历史、应用使用遥测数据或广告标识符，也没有任何云端服务器保存你的个人行为数据。</p>
-
-    <h2>2. 本地权限说明</h2>
-    <ul>
-      <li><strong>屏幕使用时间（Family Controls）：</strong>仅在本地调用 Apple 系统框架，对你自主选择的应用和分类执行每日限额与锁定。你的选择与记录不会离开设备。</li>
-      <li><strong>Safari 网页扩展：</strong>仅在本地统计你主动添加的受限网站使用时长，并与受限应用共享每日额度，不会上传任何浏览记录。</li>
-      <li><strong>相机（远眺 5 秒 / 房间条码）：</strong>仅在本地内存中实时读取光学对焦距离或识别条码，绝不拍摄、保存或上传任何照片或视频。</li>
-      <li><strong>运动与健身（步行 100 步）：</strong>仅在本地通过 CoreMotion 统计解锁仪式期间的步数，不上传任何健康或运动数据。</li>
-      <li><strong>通知：</strong>仅用于本地推送快捷解锁提示与可选的试用结束前本地提醒。</li>
-    </ul>
-
-    <h2>3. 本地数据存储</h2>
-    <p>你的配置、限额规则与打卡记录仅保存在你设备的本地 App Group 容器中，用于在主应用、屏幕使用时间扩展、小组件与 Safari 扩展之间同步。卸载应用即可清除全部本地数据。</p>
-
-    <h2>4. 订阅与支付</h2>
-    <p>所有订阅与买断交易均由 Apple App Store（StoreKit）直接处理，我们无法获取你的银行卡或 Apple 账户支付信息。你可随时在 iPhone 的 Apple 账户设置中管理或取消订阅。</p>
-
-    <h2>5. 联系我们</h2>
-    <p>如对本隐私政策有任何疑问，请发邮件至：<a href="mailto:wwt990831@gmail.com">wwt990831@gmail.com</a>。</p>
+    <article data-lang="ja">
+      <h1>プライバシーポリシー</h1>
+      <div class="meta">発効日：2026年12月2日 · アプリ：SceneShift（iOS）</div>
+      <div class="callout">
+        <strong>要約：</strong>SceneShift は 100% お使いの端末内で動作します。アカウント登録は不要で、使用履歴を保存するサーバーも運用しておらず、個人情報を収集・販売・共有することは一切ありません。
+      </div>
+      <h2>1. 収集しないデータ</h2>
+      <p>SceneShift は個人を特定できる情報、閲覧履歴、アプリ使用状況のテレメトリ、分析データ、広告識別子を収集しません。サードパーティ製のトラッキング SDK や広告 SDK も組み込んでいません。</p>
+      <h2>2. 端末内の権限とその利用目的</h2>
+      <ul>
+        <li><strong>スクリーンタイム（Family Controls / Managed Settings / Device Activity）：</strong>ユーザーが選択したアプリやカテゴリに1日の利用上限とロックを適用するため、Apple のプライバシー保護フレームワークを端末内でのみ使用します。選択内容や利用記録が外部に送信されることはありません。</li>
+        <li><strong>Safari 機能拡張：</strong>ユーザーが明示的に追加したサイトのアクティブ時間のみを端末内で計測し、選択したアプリと1日の上限を共有します。閲覧履歴がサーバーに送信されることはありません。</li>
+        <li><strong>カメラ（5秒遠くを見る / ルームバーコード）：</strong>光学フォーカス距離の計測やローカルのバーコード照合のため、リアルタイムのメモリ内でのみ使用します。写真や動画が撮影・保存・送信されることは一切ありません。</li>
+        <li><strong>モーションとフィットネス（100歩歩く）：</strong>歩行解除リチュアル中の歩数を計測するため、Apple CoreMotion を端末内でのみ使用します。歩数データが外部に送信されることはありません。</li>
+        <li><strong>通知：</strong>ロック画面からのワンタップ解除プロンプトおよび無料トライアル終了前のローカルリマインダーにのみ使用します。</li>
+      </ul>
+      <h2>3. ローカル保存</h2>
+      <p>設定、制限ルール、記録はメインアプリ・スクリーンタイム拡張・ウィジェット・Safari 機能拡張間で同期するため、iPhone 内のローカル App Group コンテナにのみ保存されます。アプリを削除するとこれらのデータもすべて削除されます。</p>
+      <h2>4. サブスクリプションと決済</h2>
+      <p>すべてのサブスクリプションおよび買い切り購入は Apple の App Store（StoreKit）によって直接処理されます。当方がクレジットカード情報や Apple Account の請求情報にアクセスすることはありません。サブスクリプションの管理・解約は iPhone の Apple Account 設定からいつでも行えます。</p>
+      <h2>5. お子様のプライバシー</h2>
+      <p>SceneShift はいかなるユーザーからも個人データを収集しないため、お子様の個人情報を収集することもありません。</p>
+      <h2>6. ポリシーの変更</h2>
+      <p>本プライバシーポリシーを更新する場合は、上記の発効日を改定し、この URL にて最新版を公開します。</p>
+      <h2>7. お問い合わせ</h2>
+      <p>本プライバシーポリシーに関するご質問は、<a href="mailto:wwt990831@gmail.com">wwt990831@gmail.com</a> までご連絡ください。</p>
+    </article>
   </main>
+
+  <script>
+    (function () {
+      var supported = ['en', 'zh-Hans', 'zh-Hant', 'ja'];
+      var titles = {
+        'en': 'Privacy Policy — SceneShift',
+        'zh-Hans': '隐私政策 — SceneShift',
+        'zh-Hant': '隱私權政策 — SceneShift',
+        'ja': 'プライバシーポリシー — SceneShift'
+      };
+      function detectLang() {
+        var params = new URLSearchParams(window.location.search);
+        var q = params.get('lang');
+        if (supported.indexOf(q) !== -1) return q;
+        try {
+          var saved = localStorage.getItem('sceneshift_lang');
+          if (supported.indexOf(saved) !== -1) return saved;
+        } catch (e) {}
+        var nav = (navigator.language || 'en').toLowerCase();
+        if (nav.indexOf('zh-hant') === 0 || nav.indexOf('zh-tw') === 0 || nav.indexOf('zh-hk') === 0 || nav.indexOf('zh-mo') === 0) return 'zh-Hant';
+        if (nav.indexOf('zh') === 0) return 'zh-Hans';
+        if (nav.indexOf('ja') === 0) return 'ja';
+        return 'en';
+      }
+      function applyLang(lang, persist) {
+        if (supported.indexOf(lang) === -1) lang = 'en';
+        document.documentElement.lang = lang;
+        document.title = titles[lang];
+        document.querySelectorAll('[data-lang]').forEach(function (el) {
+          el.classList.toggle('active', el.getAttribute('data-lang') === lang);
+        });
+        document.querySelectorAll('[data-set-lang]').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-set-lang') === lang);
+        });
+        if (persist) {
+          try { localStorage.setItem('sceneshift_lang', lang); } catch (e) {}
+        }
+      }
+      document.querySelectorAll('[data-set-lang]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyLang(btn.getAttribute('data-set-lang'), true);
+        });
+      });
+      applyLang(detectLang(), false);
+    })();
+  </script>
 </body>
 </html>

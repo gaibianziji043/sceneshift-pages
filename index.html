@@ -26,15 +26,20 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Hiragino Sans", "PingFang SC", "PingFang TC", sans-serif;
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.6;
-      padding: 48px 20px;
+      line-height: 1.65;
+      padding: 36px 20px 64px;
     }
-    main {
-      max-width: 640px;
-      margin: 0 auto;
+    main { max-width: 640px; margin: 0 auto; }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
     }
     .kicker {
       font-size: 12px;
@@ -42,7 +47,29 @@
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--accent);
-      margin-bottom: 10px;
+    }
+    .lang-switch {
+      display: inline-flex;
+      gap: 4px;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 999px;
+      padding: 3px;
+    }
+    .lang-switch button {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-switch button.active {
+      background: var(--accent);
+      color: #FFFFFF;
     }
     h1 {
       font-size: 32px;
@@ -80,48 +107,153 @@
       color: var(--muted);
       margin-top: 2px;
     }
-    .arrow { color: var(--muted); font-size: 14px; }
+    .arrow { color: var(--muted); font-size: 14px; margin-left: 12px; }
     footer {
       margin-top: 32px;
       font-size: 13px;
       color: var(--muted);
     }
+    [data-lang] { display: none; }
+    [data-lang].active { display: block; }
   </style>
 </head>
 <body>
   <main>
-    <div class="kicker">SceneShift</div>
-    <h1>Step out of the scroll.</h1>
-    <p class="lead">
-      100% on-device Screen Time &amp; Safari shared limit with mindful real-world shift rituals.<br>
-      100% 本地运行的屏幕使用时间与 Safari 网站共享限额，用真实世界的微仪式温和打断沉迷。
-    </p>
-    <div class="card">
-      <a href="./privacy.html">
-        <span>
-          Privacy Policy · 隐私政策
-          <span class="sub">100% on-device, zero accounts, zero tracking</span>
-        </span>
-        <span class="arrow">→</span>
-      </a>
-      <a href="./support.html">
-        <span>
-          Support &amp; FAQ · 技术支持与常见问题
-          <span class="sub">Setup help, Safari extension, subscriptions &amp; contact</span>
-        </span>
-        <span class="arrow">→</span>
-      </a>
-      <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">
-        <span>
-          Terms of Use (Apple Standard EULA) · 使用条款
-          <span class="sub">Standard Licensed Application End User License Agreement</span>
-        </span>
-        <span class="arrow">↗</span>
-      </a>
+    <div class="topbar">
+      <div class="kicker">SceneShift</div>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-set-lang="en">EN</button>
+        <button type="button" data-set-lang="zh-Hans">简中</button>
+        <button type="button" data-set-lang="zh-Hant">繁中</button>
+        <button type="button" data-set-lang="ja">日本語</button>
+      </div>
     </div>
-    <footer>
-      Contact / 联系邮箱: <a href="mailto:wwt990831@gmail.com" style="color: inherit;">wwt990831@gmail.com</a>
-    </footer>
+
+    <section data-lang="en" class="active">
+      <h1>Step out of the scroll.</h1>
+      <p class="lead">100% on-device Screen Time &amp; Safari shared limit with mindful real-world shift rituals.</p>
+      <div class="card">
+        <a href="./privacy.html">
+          <span>Privacy Policy<span class="sub">100% on-device, zero accounts, zero tracking</span></span>
+          <span class="arrow">→</span>
+        </a>
+        <a href="./support.html">
+          <span>Support &amp; FAQ<span class="sub">Setup help, Safari extension, subscriptions &amp; contact</span></span>
+          <span class="arrow">→</span>
+        </a>
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">
+          <span>Terms of Use (Apple Standard EULA)<span class="sub">Standard Licensed Application End User License Agreement</span></span>
+          <span class="arrow">↗</span>
+        </a>
+      </div>
+      <footer>Contact: <a href="mailto:wwt990831@gmail.com" style="color: inherit;">wwt990831@gmail.com</a></footer>
+    </section>
+
+    <section data-lang="zh-Hans">
+      <h1>走出无意识刷屏。</h1>
+      <p class="lead">100% 本地运行的屏幕使用时间与 Safari 网站共享限额，用真实世界的微仪式温和打断沉迷。</p>
+      <div class="card">
+        <a href="./privacy.html">
+          <span>隐私政策<span class="sub">100% 本地运行、无需账号、零追踪</span></span>
+          <span class="arrow">→</span>
+        </a>
+        <a href="./support.html">
+          <span>技术支持与常见问题<span class="sub">开启 Safari 扩展、订阅管理与联系我们</span></span>
+          <span class="arrow">→</span>
+        </a>
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">
+          <span>使用条款（Apple 标准 EULA）<span class="sub">Apple 标准许可应用程序最终用户许可协议</span></span>
+          <span class="arrow">↗</span>
+        </a>
+      </div>
+      <footer>联系邮箱：<a href="mailto:wwt990831@gmail.com" style="color: inherit;">wwt990831@gmail.com</a></footer>
+    </section>
+
+    <section data-lang="zh-Hant">
+      <h1>走出無意識滑手機。</h1>
+      <p class="lead">100% 本機運行的螢幕使用時間與 Safari 網站共用額度，用真實世界的微儀式溫和打斷沉迷。</p>
+      <div class="card">
+        <a href="./privacy.html">
+          <span>隱私權政策<span class="sub">100% 本機運行、無需帳號、零追蹤</span></span>
+          <span class="arrow">→</span>
+        </a>
+        <a href="./support.html">
+          <span>技術支援與常見問題<span class="sub">開啟 Safari 擴充功能、訂閱管理與聯絡我們</span></span>
+          <span class="arrow">→</span>
+        </a>
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">
+          <span>使用條款（Apple 標準 EULA）<span class="sub">Apple 標準授權應用程式終端使用者授權合約</span></span>
+          <span class="arrow">↗</span>
+        </a>
+      </div>
+      <footer>聯絡信箱：<a href="mailto:wwt990831@gmail.com" style="color: inherit;">wwt990831@gmail.com</a></footer>
+    </section>
+
+    <section data-lang="ja">
+      <h1>無意識なスクロールから抜け出そう。</h1>
+      <p class="lead">完全オンデバイスで動作するスクリーンタイム＆Safari 共有制限と、現実世界に戻るための小さな儀式。</p>
+      <div class="card">
+        <a href="./privacy.html">
+          <span>プライバシーポリシー<span class="sub">完全オンデバイス、アカウント不要、トラッキングなし</span></span>
+          <span class="arrow">→</span>
+        </a>
+        <a href="./support.html">
+          <span>サポート＆よくある質問<span class="sub">Safari 機能拡張の設定、サブスクリプション管理、お問い合わせ</span></span>
+          <span class="arrow">→</span>
+        </a>
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">
+          <span>利用規約（Apple 標準 EULA）<span class="sub">Apple 標準ライセンスアプリケーションエンドユーザー使用許諾契約</span></span>
+          <span class="arrow">↗</span>
+        </a>
+      </div>
+      <footer>お問い合わせ：<a href="mailto:wwt990831@gmail.com" style="color: inherit;">wwt990831@gmail.com</a></footer>
+    </section>
   </main>
+
+  <script>
+    (function () {
+      var supported = ['en', 'zh-Hans', 'zh-Hant', 'ja'];
+      var titles = {
+        'en': 'SceneShift — Mindful App & Safari Blocker',
+        'zh-Hans': 'SceneShift — 温和防沉迷与共享限额',
+        'zh-Hant': 'SceneShift — 溫和防沉迷與共用額度',
+        'ja': 'SceneShift — マインドフルなアプリ＆Safari制限'
+      };
+      function detectLang() {
+        var params = new URLSearchParams(window.location.search);
+        var q = params.get('lang');
+        if (supported.indexOf(q) !== -1) return q;
+        try {
+          var saved = localStorage.getItem('sceneshift_lang');
+          if (supported.indexOf(saved) !== -1) return saved;
+        } catch (e) {}
+        var nav = (navigator.language || 'en').toLowerCase();
+        if (nav.indexOf('zh-hant') === 0 || nav.indexOf('zh-tw') === 0 || nav.indexOf('zh-hk') === 0 || nav.indexOf('zh-mo') === 0) return 'zh-Hant';
+        if (nav.indexOf('zh') === 0) return 'zh-Hans';
+        if (nav.indexOf('ja') === 0) return 'ja';
+        return 'en';
+      }
+      function applyLang(lang, persist) {
+        if (supported.indexOf(lang) === -1) lang = 'en';
+        document.documentElement.lang = lang;
+        document.title = titles[lang];
+        document.querySelectorAll('[data-lang]').forEach(function (el) {
+          el.classList.toggle('active', el.getAttribute('data-lang') === lang);
+        });
+        document.querySelectorAll('[data-set-lang]').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-set-lang') === lang);
+        });
+        if (persist) {
+          try { localStorage.setItem('sceneshift_lang', lang); } catch (e) {}
+        }
+      }
+      document.querySelectorAll('[data-set-lang]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyLang(btn.getAttribute('data-set-lang'), true);
+        });
+      });
+      applyLang(detectLang(), false);
+    })();
+  </script>
 </body>
 </html>

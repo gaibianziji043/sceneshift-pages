@@ -26,15 +26,46 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Hiragino Sans", "PingFang SC", "PingFang TC", sans-serif;
       background: var(--bg);
       color: var(--ink);
       line-height: 1.7;
-      padding: 40px 20px 72px;
+      padding: 36px 20px 72px;
     }
     main { max-width: 720px; margin: 0 auto; }
-    nav { margin-bottom: 28px; font-size: 14px; }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+    nav { font-size: 14px; }
     nav a { color: var(--accent); text-decoration: none; margin-right: 16px; }
+    .lang-switch {
+      display: inline-flex;
+      gap: 4px;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 999px;
+      padding: 3px;
+    }
+    .lang-switch button {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-switch button.active {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
     h1 { font-size: 30px; letter-spacing: -0.02em; margin: 0 0 8px; }
     .lead { color: var(--muted); margin: 0 0 28px; font-size: 15px; }
     .faq {
@@ -47,64 +78,154 @@
     .faq h2 { font-size: 16px; margin: 0 0 8px; }
     .faq p { margin: 0; font-size: 14.5px; color: var(--muted); }
     a { color: var(--accent); }
-    hr { border: none; border-top: 1px solid var(--hairline); margin: 36px 0; }
+    [data-lang] { display: none; }
+    [data-lang].active { display: block; }
   </style>
 </head>
 <body>
   <main>
-    <nav>
-      <a href="./index.html">← SceneShift</a>
-      <a href="./privacy.html">Privacy Policy</a>
-      <a href="#zh">中文支持</a>
-    </nav>
-
-    <h1>Support &amp; FAQ</h1>
-    <p class="lead">Need help with SceneShift? Email us anytime at <a href="mailto:wwt990831@gmail.com">wwt990831@gmail.com</a>.</p>
-
-    <div class="faq">
-      <h2>How do I enable Safari website blocking?</h2>
-      <p>Open <strong>iOS Settings → Apps → Safari → Extensions → SceneShift</strong>, turn on <strong>Allow Extension</strong>, and then open any website in Safari and tap the puzzle/extensions icon in the address bar to add it.</p>
+    <div class="topbar">
+      <nav>
+        <a href="./index.html">← SceneShift</a>
+        <a href="./privacy.html">Privacy Policy</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-set-lang="en">EN</button>
+        <button type="button" data-set-lang="zh-Hans">简中</button>
+        <button type="button" data-set-lang="zh-Hant">繁中</button>
+        <button type="button" data-set-lang="ja">日本語</button>
+      </div>
     </div>
 
-    <div class="faq">
-      <h2>I cannot uninstall an app after turning on Strict Anti-Bypass</h2>
-      <p>Strict Anti-Bypass intentionally prevents deleting apps and changing Date &amp; Time so you cannot bypass your limits. Open <strong>SceneShift → Settings → Strict Anti-Bypass</strong> and toggle it off anytime before uninstalling an app.</p>
-    </div>
+    <section data-lang="en" class="active">
+      <h1>Support &amp; FAQ</h1>
+      <p class="lead">Need help with SceneShift? Email us anytime at <a href="mailto:wwt990831@gmail.com">wwt990831@gmail.com</a>.</p>
+      <div class="faq">
+        <h2>How do I enable Safari website blocking?</h2>
+        <p>Open <strong>iOS Settings → Apps → Safari → Extensions → SceneShift</strong>, turn on <strong>Allow Extension</strong>, and then open any website in Safari and tap the extensions icon in the address bar to add it.</p>
+      </div>
+      <div class="faq">
+        <h2>I cannot uninstall an app after turning on Strict Anti-Bypass</h2>
+        <p>Strict Anti-Bypass intentionally prevents deleting apps and changing Date &amp; Time so you cannot bypass your limits. Open <strong>SceneShift → Settings → Strict Anti-Bypass</strong> and toggle it off anytime before uninstalling an app.</p>
+      </div>
+      <div class="faq">
+        <h2>How do I manage, cancel, or restore my subscription?</h2>
+        <p>Open <strong>SceneShift → Settings → Manage Subscription</strong> (or <strong>iOS Settings → Apple Account → Subscriptions</strong>) to cancel or change your plan. If you reinstalled or switched devices, tap <strong>Restore Purchases</strong> in Settings or on the paywall.</p>
+      </div>
+      <div class="faq">
+        <h2>Why does SceneShift ask for Camera or Motion access?</h2>
+        <p>Camera access is used solely on-device for the <strong>Look Far 5s</strong> optical focus ritual (no photos are ever saved). Motion &amp; Fitness is used only for the <strong>Walk 100 Steps</strong> ritual. You can also choose <strong>Put Down 60s</strong>, which requires neither.</p>
+      </div>
+    </section>
 
-    <div class="faq">
-      <h2>How do I manage, cancel, or restore my subscription?</h2>
-      <p>Open <strong>SceneShift → Settings → Manage Subscription</strong> (or <strong>iOS Settings → Apple Account → Subscriptions</strong>) to cancel or change your plan. If you reinstalled or switched devices, tap <strong>Restore Purchases</strong> in Settings or on the paywall.</p>
-    </div>
+    <section data-lang="zh-Hans">
+      <h1>技术支持与常见问题</h1>
+      <p class="lead">使用中遇到任何问题或建议，欢迎发邮件至 <a href="mailto:wwt990831@gmail.com">wwt990831@gmail.com</a>。</p>
+      <div class="faq">
+        <h2>如何开启 Safari 网站限制？</h2>
+        <p>前往 <strong>iOS 设置 → App → Safari 浏览器 → 扩展 → SceneShift</strong> 开启扩展，然后在 Safari 中打开你想限制的网站，点击地址栏左侧的扩展图标即可一键加入共享限额。</p>
+      </div>
+      <div class="faq">
+        <h2>开启“严格防绕过”后无法卸载应用怎么办？</h2>
+        <p>“严格防绕过”会暂时禁止卸载应用和修改系统时间，以防冲动绕过限制。需要卸载任何应用前，只需进入 <strong>SceneShift → 设置 → 严格防绕过</strong> 关闭该开关即可立即恢复。</p>
+      </div>
+      <div class="faq">
+        <h2>如何管理、取消订阅或恢复购买？</h2>
+        <p>在 <strong>SceneShift → 设置 → 管理订阅</strong>（或 <strong>iOS 设置 → Apple 账户 → 订阅</strong>）中可随时管理或取消。重装应用或更换设备后，点击设置页或付费墙中的<strong>恢复购买</strong>即可同步权益。</p>
+      </div>
+      <div class="faq">
+        <h2>为什么会申请相机或运动权限？</h2>
+        <p>相机权限仅在本地用于<strong>远眺 5 秒</strong>的光学对焦检测（绝不拍照或存图）；运动与健身仅用于<strong>步行 100 步</strong>仪式。你也可以在设置中切换为无需这两项权限的<strong>倒扣手机 60 秒</strong>仪式。</p>
+      </div>
+    </section>
 
-    <div class="faq">
-      <h2>Why does SceneShift ask for Camera or Motion access?</h2>
-      <p>Camera access is used solely on-device for the <strong>Look Far 5s</strong> optical focus ritual (no photos are ever saved). Motion &amp; Fitness is used only for the <strong>Walk 100 Steps</strong> ritual. You can also choose <strong>Put Down 60s</strong>, which requires neither.</p>
-    </div>
+    <section data-lang="zh-Hant">
+      <h1>技術支援與常見問題</h1>
+      <p class="lead">使用上遇到任何問題或建議，歡迎寄信至 <a href="mailto:wwt990831@gmail.com">wwt990831@gmail.com</a>。</p>
+      <div class="faq">
+        <h2>如何開啟 Safari 網站限制？</h2>
+        <p>前往 <strong>iOS 設定 → App → Safari → 延伸功能 → SceneShift</strong> 開啟擴充功能，接著在 Safari 中開啟你想限制的網站，點擊網址列左側的擴充功能圖示即可一鍵加入共用額度。</p>
+      </div>
+      <div class="faq">
+        <h2>開啟「嚴格防繞過」後無法解除安裝 App 怎麼辦？</h2>
+        <p>「嚴格防繞過」會暫時禁止刪除 App 與更改系統時間，以防衝動繞過限制。需要解除安裝任何 App 前，只需前往 <strong>SceneShift → 設定 → 嚴格防繞過</strong> 關閉該開關即可立即恢復。</p>
+      </div>
+      <div class="faq">
+        <h2>如何管理、取消訂閱或恢復購買？</h2>
+        <p>在 <strong>SceneShift → 設定 → 管理訂閱</strong>（或 <strong>iOS 設定 → Apple 帳號 → 訂閱項目</strong>）中可隨時管理或取消。重新安裝或更換裝置後，點擊設定頁或訂閱頁中的<strong>恢復購買</strong>即可同步權益。</p>
+      </div>
+      <div class="faq">
+        <h2>為什麼會要求相機或動作權限？</h2>
+        <p>相機權限僅在本機用於<strong>遠眺 5 秒</strong>的光學對焦偵測（絕不拍照或儲存圖片）；動作與健身僅用於<strong>步行 100 步</strong>儀式。你也可以在設定中切換為不需要這兩項權限的<strong>手機朝下 60 秒</strong>儀式。</p>
+      </div>
+    </section>
 
-    <hr id="zh">
-
-    <h1>技术支持与常见问题</h1>
-    <p class="lead">使用中遇到任何问题或建议，欢迎发邮件至 <a href="mailto:wwt990831@gmail.com">wwt990831@gmail.com</a>。</p>
-
-    <div class="faq">
-      <h2>如何开启 Safari 网站限制？</h2>
-      <p>前往 <strong>iOS 设置 → App → Safari 浏览器 → 扩展 → SceneShift</strong> 开启扩展，然后在 Safari 中打开你想限制的网站，点击地址栏左侧的扩展图标即可一键加入共享限额。</p>
-    </div>
-
-    <div class="faq">
-      <h2>开启“严格防绕过”后无法卸载应用怎么办？</h2>
-      <p>“严格防绕过”会暂时禁止卸载应用和修改系统时间，以防冲动绕过限制。需要卸载任何应用前，只需进入 <strong>SceneShift → 设置 → 严格防绕过</strong> 关闭该开关即可立即恢复。</p>
-    </div>
-
-    <div class="faq">
-      <h2>如何管理、取消订阅或恢复购买？</h2>
-      <p>在 <strong>SceneShift → 设置 → 管理订阅</strong>（或 <strong>iOS 设置 → Apple 账户 → 订阅</strong>）中可随时管理或取消。重装应用或更换设备后，点击设置页或付费墙中的<strong>恢复购买</strong>即可同步权益。</p>
-    </div>
-
-    <div class="faq">
-      <h2>为什么会申请相机或运动权限？</h2>
-      <p>相机权限仅在本地用于<strong>远眺 5 秒</strong>的光学对焦检测（绝不拍照或存图）；运动与健身仅用于<strong>步行 100 步</strong>仪式。你也可以在设置中切换为无需这两项权限的<strong>倒扣手机 60 秒</strong>仪式。</p>
-    </div>
+    <section data-lang="ja">
+      <h1>サポート＆よくある質問</h1>
+      <p class="lead">SceneShift に関するご質問・ご要望は <a href="mailto:wwt990831@gmail.com">wwt990831@gmail.com</a> までお気軽にご連絡ください。</p>
+      <div class="faq">
+        <h2>Safari のウェブサイト制限を有効にする方法は？</h2>
+        <p><strong>iOS の設定 → アプリ → Safari → 機能拡張 → SceneShift</strong> で「機能拡張を許可」をオンにし、Safari で制限したいサイトを開いてアドレスバーの機能拡張アイコンから追加してください。</p>
+      </div>
+      <div class="faq">
+        <h2>「厳格な回避防止」をオンにするとアプリを削除できません</h2>
+        <p>衝動的な制限回避を防ぐため、アプリの削除と日付・時刻の変更を一時的に制限しています。アプリを削除したい場合は、<strong>SceneShift → 設定 → 厳格な回避防止</strong> をオフにしてから削除してください。</p>
+      </div>
+      <div class="faq">
+        <h2>サブスクリプションの管理・解約・復元方法は？</h2>
+        <p><strong>SceneShift → 設定 → サブスクリプションを管理</strong>（または <strong>iOS の設定 → Apple Account → サブスクリプション</strong>）からいつでも変更・解約できます。再インストールや機種変更時は、設定画面または購入画面の<strong>購入を復元</strong>をタップしてください。</p>
+      </div>
+      <div class="faq">
+        <h2>カメラやモーション権限が必要な理由は？</h2>
+        <p>カメラは<strong>5秒遠くを見る</strong>リチュアルの光学フォーカス確認にのみ端末内で使用します（写真の保存は一切ありません）。モーションとフィットネスは<strong>100歩歩く</strong>リチュアルのみに使用します。どちらも不要な<strong>60秒伏せて置く</strong>リチュアルも選択できます。</p>
+      </div>
+    </section>
   </main>
+
+  <script>
+    (function () {
+      var supported = ['en', 'zh-Hans', 'zh-Hant', 'ja'];
+      var titles = {
+        'en': 'Support — SceneShift',
+        'zh-Hans': '技术支持 — SceneShift',
+        'zh-Hant': '技術支援 — SceneShift',
+        'ja': 'サポート — SceneShift'
+      };
+      function detectLang() {
+        var params = new URLSearchParams(window.location.search);
+        var q = params.get('lang');
+        if (supported.indexOf(q) !== -1) return q;
+        try {
+          var saved = localStorage.getItem('sceneshift_lang');
+          if (supported.indexOf(saved) !== -1) return saved;
+        } catch (e) {}
+        var nav = (navigator.language || 'en').toLowerCase();
+        if (nav.indexOf('zh-hant') === 0 || nav.indexOf('zh-tw') === 0 || nav.indexOf('zh-hk') === 0 || nav.indexOf('zh-mo') === 0) return 'zh-Hant';
+        if (nav.indexOf('zh') === 0) return 'zh-Hans';
+        if (nav.indexOf('ja') === 0) return 'ja';
+        return 'en';
+      }
+      function applyLang(lang, persist) {
+        if (supported.indexOf(lang) === -1) lang = 'en';
+        document.documentElement.lang = lang;
+        document.title = titles[lang];
+        document.querySelectorAll('[data-lang]').forEach(function (el) {
+          el.classList.toggle('active', el.getAttribute('data-lang') === lang);
+        });
+        document.querySelectorAll('[data-set-lang]').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-set-lang') === lang);
+        });
+        if (persist) {
+          try { localStorage.setItem('sceneshift_lang', lang); } catch (e) {}
+        }
+      }
+      document.querySelectorAll('[data-set-lang]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyLang(btn.getAttribute('data-set-lang'), true);
+        });
+      });
+      applyLang(detectLang(), false);
+    })();
+  </script>
 </body>
 </html>
