@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SceneShift — Mindful App &amp; Safari Blocker</title>
+  <style>
+    :root {
+      --bg: #FAF9F6;
+      --surface: #FFFFFF;
+      --ink: #171717;
+      --muted: #666662;
+      --hairline: #E8E6E1;
+      --accent: #1F6F54;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111110;
+        --surface: #1A1A18;
+        --ink: #F4F3EF;
+        --muted: #A1A09A;
+        --hairline: #2C2C29;
+        --accent: #3FA37E;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      padding: 48px 20px;
+    }
+    main {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    .kicker {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: 32px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin: 0 0 12px;
+    }
+    p.lead {
+      color: var(--muted);
+      margin: 0 0 32px;
+      font-size: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .card a {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 20px;
+      text-decoration: none;
+      color: var(--ink);
+      border-bottom: 1px solid var(--hairline);
+      font-weight: 500;
+    }
+    .card a:last-child { border-bottom: none; }
+    .card a:hover { background: rgba(127, 127, 127, 0.06); }
+    .sub {
+      display: block;
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .arrow { color: var(--muted); font-size: 14px; }
+    footer {
+      margin-top: 32px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="kicker">SceneShift</div>
+    <h1>Step out of the scroll.</h1>
+    <p class="lead">
+      100% on-device Screen Time &amp; Safari shared limit with mindful real-world shift rituals.<br>
+      100% 本地运行的屏幕使用时间与 Safari 网站共享限额，用真实世界的微仪式温和打断沉迷。
+    </p>
+    <div class="card">
+      <a href="./privacy.html">
+        <span>
+          Privacy Policy · 隐私政策
+          <span class="sub">100% on-device, zero accounts, zero tracking</span>
+        </span>
+        <span class="arrow">→</span>
+      </a>
+      <a href="./support.html">
+        <span>
+          Support &amp; FAQ · 技术支持与常见问题
+          <span class="sub">Setup help, Safari extension, subscriptions &amp; contact</span>
+        </span>
+        <span class="arrow">→</span>
+      </a>
+      <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">
+        <span>
+          Terms of Use (Apple Standard EULA) · 使用条款
+          <span class="sub">Standard Licensed Application End User License Agreement</span>
+        </span>
+        <span class="arrow">↗</span>
+      </a>
+    </div>
+    <footer>
+      Contact / 联系邮箱: <a href="mailto:wwt990831@gmail.com" style="color: inherit;">wwt990831@gmail.com</a>
+    </footer>
+  </main>
+</body>
+</html>
