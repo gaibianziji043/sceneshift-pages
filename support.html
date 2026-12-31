@@ -1,105 +1,53 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Support — SceneShift</title>
-  <style>
-    :root {
-      --bg: #FAF9F6;
-      --surface: #FFFFFF;
-      --ink: #171717;
-      --muted: #666662;
-      --hairline: #E8E6E1;
-      --accent: #1F6F54;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #111110;
-        --surface: #1A1A18;
-        --ink: #F4F3EF;
-        --muted: #A1A09A;
-        --hairline: #2C2C29;
-        --accent: #3FA37E;
-      }
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Hiragino Sans", "PingFang SC", "PingFang TC", sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.7;
-      padding: 36px 20px 72px;
-    }
-    main { max-width: 720px; margin: 0 auto; }
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 28px;
-      flex-wrap: wrap;
-    }
-    nav { font-size: 14px; }
-    nav a { color: var(--accent); text-decoration: none; margin-right: 16px; }
-    .lang-switch {
-      display: inline-flex;
-      gap: 4px;
-      background: var(--surface);
-      border: 1px solid var(--hairline);
-      border-radius: 999px;
-      padding: 3px;
-    }
-    .lang-switch button {
-      appearance: none;
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 500;
-      padding: 5px 10px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-    .lang-switch button.active {
-      background: var(--accent);
-      color: #FFFFFF;
-    }
-    h1 { font-size: 30px; letter-spacing: -0.02em; margin: 0 0 8px; }
-    .lead { color: var(--muted); margin: 0 0 28px; font-size: 15px; }
-    .faq {
-      background: var(--surface);
-      border: 1px solid var(--hairline);
-      border-radius: 16px;
-      padding: 18px 20px;
-      margin-bottom: 14px;
-    }
-    .faq h2 { font-size: 16px; margin: 0 0 8px; }
-    .faq p { margin: 0; font-size: 14.5px; color: var(--muted); }
-    a { color: var(--accent); }
-    [data-lang] { display: none; }
-    [data-lang].active { display: block; }
-  </style>
+  <meta name="apple-itunes-app" content="app-id=6840487807">
+  <title>SceneShift Help Center | iPhone Setup &amp; Support</title>
+  <meta name="description" content="Get help with Safari blocking, Screen Time, walking permissions, Strict Anti-Bypass and restoring purchases. Contact SceneShift support.">
+  <link rel="canonical" href="https://gaibianziji043.github.io/sceneshift-pages/support.html">
+  <meta property="og:title" content="SceneShift Help Center | iPhone Setup &amp; Support">
+  <meta property="og:description" content="Get help with Safari blocking, Screen Time, walking permissions, Strict Anti-Bypass and restoring purchases. Contact SceneShift support.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://gaibianziji043.github.io/sceneshift-pages/support.html">
+  <meta property="og:image" content="https://gaibianziji043.github.io/sceneshift-pages/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SceneShift Help Center | iPhone Setup &amp; Support">
+  <meta name="twitter:description" content="Setup guide and troubleshooting for SceneShift on iPhone: Screen Time, Safari blocking, Walk 100 Steps, Strict Anti-Bypass, and subscriptions.">
+  <meta name="twitter:image" content="https://gaibianziji043.github.io/sceneshift-pages/assets/share.jpg">
+  <link rel="icon" href="assets/icon.png">
+  <link rel="stylesheet" href="site.css">
 </head>
 <body>
-  <main>
-    <div class="topbar">
-      <nav>
-        <a href="./index.html">← SceneShift</a>
-        <a href="./privacy.html">Privacy Policy</a>
-      </nav>
-      <div class="lang-switch" role="group" aria-label="Language">
-        <button type="button" data-set-lang="en">EN</button>
-        <button type="button" data-set-lang="zh-Hans">简中</button>
-        <button type="button" data-set-lang="zh-Hant">繁中</button>
-        <button type="button" data-set-lang="ja">日本語</button>
-      </div>
+  <header>
+    <nav>
+      <a class="brand" href="index.html"><img src="assets/icon.png" width="36" height="36" alt="">SceneShift</a>
+      <a href="index.html#features" data-i18n="features">Features</a>
+      <a href="support.html" data-i18n="support">Support</a>
+      <a href="https://apps.apple.com/app/id6840487807?ct=web_support&mt=8" class="pill" data-i18n="cta">Get the app ↗</a>
+    </nav>
+  </header>
+
+  <main class="document">
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" data-set-lang="en">EN</button>
+      <button type="button" data-set-lang="zh-Hans">简中</button>
+      <button type="button" data-set-lang="zh-Hant">繁中</button>
+      <button type="button" data-set-lang="ja">日本語</button>
     </div>
 
     <section data-lang="en" class="active">
-      <h1>Support &amp; FAQ</h1>
+      <h1>Help center</h1>
       <p class="lead">Need help with SceneShift? Email us anytime at <a href="mailto:wwt990831@gmail.com">wwt990831@gmail.com</a>.</p>
+      <div class="faq">
+        <h2>How do I set my first limit?</h2>
+        <p>Allow Screen Time access, choose your daily minutes and select the apps you want to pause. SceneShift Pro includes a 7-day free trial. <a href="screen-time-limit.html">See the setup guide</a>.</p>
+      </div>
+      <div class="faq">
+        <h2>What if my steps aren’t counting?</h2>
+        <p>Check <strong>iOS Settings → Privacy &amp; Security → Motion &amp; Fitness</strong> and allow SceneShift. Start <a href="walk-to-unlock.html">Walk 100 Steps</a> and carry your iPhone as you walk. You can also choose <strong>Put Down 60s</strong>, which requires no motion access.</p>
+      </div>
       <div class="faq">
         <h2>How do I enable Safari website blocking?</h2>
         <p>Open <strong>iOS Settings → Apps → Safari → Extensions → SceneShift</strong>, turn on <strong>Allow Extension</strong>, and then open any website in Safari and tap the extensions icon in the address bar to add it.</p>
@@ -122,6 +70,14 @@
       <h1>技术支持与常见问题</h1>
       <p class="lead">使用中遇到任何问题或建议，欢迎发邮件至 <a href="mailto:wwt990831@gmail.com">wwt990831@gmail.com</a>。</p>
       <div class="faq">
+        <h2>如何设置第一个每日限额？</h2>
+        <p>授权屏幕使用时间后，设置你的每日可用分钟数，并勾选需要守护的应用即可开始。SceneShift Pro 订阅方案包含 7 天免费试用。<a href="screen-time-limit.html">查看详细设置说明</a>。</p>
+      </div>
+      <div class="faq">
+        <h2>步行 100 步时没有计步怎么办？</h2>
+        <p>请前往 <strong>iOS 设置 → 隐私与安全性 → 运动与健身</strong>，确认已允许 SceneShift 访问。开始<a href="walk-to-unlock.html">步行 100 步</a>后随身携带 iPhone 行走即可；你也可以随时切换为无需运动权限的<strong>倒扣手机 60 秒</strong>。</p>
+      </div>
+      <div class="faq">
         <h2>如何开启 Safari 网站限制？</h2>
         <p>前往 <strong>iOS 设置 → App → Safari 浏览器 → 扩展 → SceneShift</strong> 开启扩展，然后在 Safari 中打开你想限制的网站，点击地址栏左侧的扩展图标即可一键加入共享限额。</p>
       </div>
@@ -142,6 +98,14 @@
     <section data-lang="zh-Hant">
       <h1>技術支援與常見問題</h1>
       <p class="lead">使用上遇到任何問題或建議，歡迎寄信至 <a href="mailto:wwt990831@gmail.com">wwt990831@gmail.com</a>。</p>
+      <div class="faq">
+        <h2>如何設定第一個每日額度？</h2>
+        <p>授權螢幕使用時間後，設定每日可用分鐘數並勾選要守護的 App 即可開始。SceneShift Pro 訂閱方案包含 7 天免費試用。<a href="screen-time-limit.html">查看詳細設定指南</a>。</p>
+      </div>
+      <div class="faq">
+        <h2>步行 100 步沒有計步怎麼辦？</h2>
+        <p>請前往 <strong>iOS 設定 → 隱私權與安全性 → 動作與健身</strong>，確認已允許 SceneShift 存取。開始<a href="walk-to-unlock.html">步行 100 步</a>後隨身攜帶 iPhone 行走即可；你也可以改用不需要動作權限的<strong>手機朝下 60 秒</strong>。</p>
+      </div>
       <div class="faq">
         <h2>如何開啟 Safari 網站限制？</h2>
         <p>前往 <strong>iOS 設定 → App → Safari → 延伸功能 → SceneShift</strong> 開啟擴充功能，接著在 Safari 中開啟你想限制的網站，點擊網址列左側的擴充功能圖示即可一鍵加入共用額度。</p>
@@ -164,6 +128,14 @@
       <h1>サポート＆よくある質問</h1>
       <p class="lead">SceneShift に関するご質問・ご要望は <a href="mailto:wwt990831@gmail.com">wwt990831@gmail.com</a> までお気軽にご連絡ください。</p>
       <div class="faq">
+        <h2>最初の1日の利用上限はどう設定しますか？</h2>
+        <p>スクリーンタイムへのアクセスを許可し、1日の利用時間と制限したいアプリを選ぶだけで始められます。SceneShift Pro サブスクリプションには 7 日間の無料トライアルが含まれます。<a href="screen-time-limit.html">設定ガイドを見る</a>。</p>
+      </div>
+      <div class="faq">
+        <h2>100歩歩くで歩数がカウントされない場合は？</h2>
+        <p><strong>iOS の設定 → プライバシーとセキュリティ → モーションとフィットネス</strong>で SceneShift がオンになっているか確認してください。<a href="walk-to-unlock.html">100歩歩く</a>を開始して iPhone を持って歩くか、モーション権限不要の<strong>60秒伏せて置く</strong>も選べます。</p>
+      </div>
+      <div class="faq">
         <h2>Safari のウェブサイト制限を有効にする方法は？</h2>
         <p><strong>iOS の設定 → アプリ → Safari → 機能拡張 → SceneShift</strong> で「機能拡張を許可」をオンにし、Safari で制限したいサイトを開いてアドレスバーの機能拡張アイコンから追加してください。</p>
       </div>
@@ -182,14 +154,27 @@
     </section>
   </main>
 
+  <footer>
+    <a class="brand" href="index.html">SceneShift</a>
+    <a href="support.html" data-i18n="support">Support</a>
+    <a href="privacy.html" data-i18n="privacy">Privacy</a>
+    <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" data-i18n="terms">Terms</a>
+  </footer>
+
   <script>
     (function () {
       var supported = ['en', 'zh-Hans', 'zh-Hant', 'ja'];
       var titles = {
-        'en': 'Support — SceneShift',
+        'en': 'SceneShift Help Center | iPhone Setup & Support',
         'zh-Hans': '技术支持 — SceneShift',
         'zh-Hant': '技術支援 — SceneShift',
         'ja': 'サポート — SceneShift'
+      };
+      var ui = {
+        'en': { features: 'Features', support: 'Support', privacy: 'Privacy', terms: 'Terms', cta: 'Get the app ↗' },
+        'zh-Hans': { features: '功能', support: '支持', privacy: '隐私', terms: '条款', cta: '下载应用 ↗' },
+        'zh-Hant': { features: '功能', support: '支援', privacy: '隱私', terms: '條款', cta: '下載 App ↗' },
+        'ja': { features: '機能', support: 'サポート', privacy: 'プライバシー', terms: '利用規約', cta: '入手 ↗' }
       };
       function detectLang() {
         var params = new URLSearchParams(window.location.search);
@@ -214,6 +199,10 @@
         });
         document.querySelectorAll('[data-set-lang]').forEach(function (btn) {
           btn.classList.toggle('active', btn.getAttribute('data-set-lang') === lang);
+        });
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          var key = el.getAttribute('data-i18n');
+          if (ui[lang] && ui[lang][key]) el.textContent = ui[lang][key];
         });
         if (persist) {
           try { localStorage.setItem('sceneshift_lang', lang); } catch (e) {}

@@ -1,259 +1,251 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SceneShift — Mindful App &amp; Safari Blocker</title>
-  <style>
-    :root {
-      --bg: #FAF9F6;
-      --surface: #FFFFFF;
-      --ink: #171717;
-      --muted: #666662;
-      --hairline: #E8E6E1;
-      --accent: #1F6F54;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #111110;
-        --surface: #1A1A18;
-        --ink: #F4F3EF;
-        --muted: #A1A09A;
-        --hairline: #2C2C29;
-        --accent: #3FA37E;
+  <meta name="apple-itunes-app" content="app-id=6840487807">
+  <title>SceneShift: App &amp; Web Blocker for iPhone</title>
+  <meta name="description" content="Set one daily limit for iPhone apps and Safari websites. Walk 100 steps, look into the distance, or put your phone down before deciding whether to keep scrolling.">
+  <link rel="canonical" href="https://gaibianziji043.github.io/sceneshift-pages/">
+  <meta property="og:title" content="SceneShift: App &amp; Web Blocker for iPhone">
+  <meta property="og:description" content="Set one daily limit for iPhone apps and Safari websites. Walk 100 steps, look into the distance, or put your phone down before deciding whether to keep scrolling.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://gaibianziji043.github.io/sceneshift-pages/">
+  <meta property="og:image" content="https://gaibianziji043.github.io/sceneshift-pages/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SceneShift: App &amp; Web Blocker for iPhone">
+  <meta name="twitter:description" content="One daily limit for iPhone apps and Safari sites. Take a short physical break before deciding whether to unlock more time.">
+  <meta name="twitter:image" content="https://gaibianziji043.github.io/sceneshift-pages/assets/share.jpg">
+  <link rel="icon" href="assets/icon.png">
+  <link rel="stylesheet" href="site.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "MobileApplication",
+        "name": "SceneShift: App & Web Blocker",
+        "operatingSystem": "iOS 17.0 or later",
+        "applicationCategory": "ProductivityApplication",
+        "softwareVersion": "1.1.4",
+        "url": "https://gaibianziji043.github.io/sceneshift-pages/",
+        "downloadUrl": "https://apps.apple.com/app/id6840487807?ct=web_home&mt=8",
+        "image": "https://gaibianziji043.github.io/sceneshift-pages/assets/icon.png",
+        "screenshot": [
+          "https://gaibianziji043.github.io/sceneshift-pages/assets/home.png",
+          "https://gaibianziji043.github.io/sceneshift-pages/assets/walk.png",
+          "https://gaibianziji043.github.io/sceneshift-pages/assets/choice.png",
+          "https://gaibianziji043.github.io/sceneshift-pages/assets/allowance.png"
+        ],
+        "description": "Set one daily limit for iPhone apps and Safari websites. Walk 100 steps, look into the distance, or put your phone down before deciding whether to keep scrolling.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "description": "Free download with a 7-day free trial for SceneShift Pro subscriptions; Lifetime option also available."
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How is SceneShift different from Apple Screen Time?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Apple Screen Time lets you tap Ignore Limit in one second and tracks apps and Safari sites separately. SceneShift combines selected apps and Safari websites into one shared daily allowance and requires a short real-world break before unlocking extra time."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does SceneShift offer a free trial?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. SceneShift Pro includes a 7-day free trial on subscription plans, with a local reminder before your trial ends. You can cancel anytime in Apple Account Settings."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does SceneShift collect my browsing history or app usage?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Screen Time limits, Safari site tracking, camera focus checks, step counts, and your Real Life journal all run locally on your iPhone. No SceneShift account is required."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I stop myself from bypassing limits by deleting the app?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. You can turn on Strict Anti-Bypass in Settings to prevent deleting apps or changing Date & Time during weak moments, and switch it off anytime when you actually need to uninstall an app."
+            }
+          }
+        ]
       }
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Hiragino Sans", "PingFang SC", "PingFang TC", sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.65;
-      padding: 36px 20px 64px;
-    }
-    main { max-width: 640px; margin: 0 auto; }
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 32px;
-      flex-wrap: wrap;
-    }
-    .kicker {
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--accent);
-    }
-    .lang-switch {
-      display: inline-flex;
-      gap: 4px;
-      background: var(--surface);
-      border: 1px solid var(--hairline);
-      border-radius: 999px;
-      padding: 3px;
-    }
-    .lang-switch button {
-      appearance: none;
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 500;
-      padding: 5px 10px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-    .lang-switch button.active {
-      background: var(--accent);
-      color: #FFFFFF;
-    }
-    h1 {
-      font-size: 32px;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      margin: 0 0 12px;
-    }
-    p.lead {
-      color: var(--muted);
-      margin: 0 0 32px;
-      font-size: 16px;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--hairline);
-      border-radius: 16px;
-      overflow: hidden;
-    }
-    .card a {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 18px 20px;
-      text-decoration: none;
-      color: var(--ink);
-      border-bottom: 1px solid var(--hairline);
-      font-weight: 500;
-    }
-    .card a:last-child { border-bottom: none; }
-    .card a:hover { background: rgba(127, 127, 127, 0.06); }
-    .sub {
-      display: block;
-      font-size: 13px;
-      font-weight: 400;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-    .arrow { color: var(--muted); font-size: 14px; margin-left: 12px; }
-    footer {
-      margin-top: 32px;
-      font-size: 13px;
-      color: var(--muted);
-    }
-    [data-lang] { display: none; }
-    [data-lang].active { display: block; }
-  </style>
+    ]
+  }
+  </script>
 </head>
 <body>
+  <header>
+    <nav>
+      <a class="brand" href="index.html"><img src="assets/icon.png" width="36" height="36" alt="">SceneShift</a>
+      <a href="index.html#features">Features</a>
+      <a href="support.html">Support</a>
+      <a href="https://apps.apple.com/app/id6840487807?ct=web_home&mt=8" class="pill">Get the app ↗</a>
+    </nav>
+  </header>
+
   <main>
-    <div class="topbar">
-      <div class="kicker">SceneShift</div>
-      <div class="lang-switch" role="group" aria-label="Language">
-        <button type="button" data-set-lang="en">EN</button>
-        <button type="button" data-set-lang="zh-Hans">简中</button>
-        <button type="button" data-set-lang="zh-Hant">繁中</button>
-        <button type="button" data-set-lang="ja">日本語</button>
+    <section class="hero">
+      <div class="wrap">
+        <div class="intro">
+          <p class="eyebrow"><span></span>App &amp; web blocker for iPhone</p>
+          <h1>Step out of<br><em>the scroll.</em></h1>
+          <p class="lead">SceneShift pauses distracting apps and Safari sites under one daily limit. Take a short real-world break, then decide if you actually want to go back.</p>
+          <a class="download" href="https://apps.apple.com/app/id6840487807?ct=web_home&mt=8"><svg aria-hidden="true" viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M17 1c0 2.5-2.1 5-4.6 5 0-2.5 2-4.8 4.6-5M21 8c-4 2.6-3.4 7.3.6 9-1 2.7-3 6-5.1 6-1.6 0-2.3-1-4.1-1s-2.8 1-4.1 1C5 23 .5 14.3 3 9.5 4.2 7.1 6.5 6 8.5 6c1.5 0 3 1.1 4 1.1 1.3 0 5.2-2.8 8.5.9"/></svg><span><small>Download on the</small>App Store</span></a>
+          <span class="note">iOS 17+ · 7-day free trial · No account</span>
+        </div>
+        <div class="phone"><img src="assets/home.png" alt="SceneShift home screen showing 18 minutes left in today's shared daily limit and weekly streak rings" width="598" height="1300"></div>
       </div>
-    </div>
-
-    <section data-lang="en" class="active">
-      <h1>Step out of the scroll.</h1>
-      <p class="lead">100% on-device Screen Time &amp; Safari shared limit with mindful real-world shift rituals.</p>
-      <div class="card">
-        <a href="./privacy.html">
-          <span>Privacy Policy<span class="sub">100% on-device, zero accounts, zero tracking</span></span>
-          <span class="arrow">→</span>
-        </a>
-        <a href="./support.html">
-          <span>Support &amp; FAQ<span class="sub">Setup help, Safari extension, subscriptions &amp; contact</span></span>
-          <span class="arrow">→</span>
-        </a>
-        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">
-          <span>Terms of Use (Apple Standard EULA)<span class="sub">Standard Licensed Application End User License Agreement</span></span>
-          <span class="arrow">↗</span>
-        </a>
-      </div>
-      <footer>Contact: <a href="mailto:wwt990831@gmail.com" style="color: inherit;">wwt990831@gmail.com</a></footer>
     </section>
 
-    <section data-lang="zh-Hans">
-      <h1>走出无意识刷屏。</h1>
-      <p class="lead">100% 本地运行的屏幕使用时间与 Safari 网站共享限额，用真实世界的微仪式温和打断沉迷。</p>
-      <div class="card">
-        <a href="./privacy.html">
-          <span>隐私政策<span class="sub">100% 本地运行、无需账号、零追踪</span></span>
-          <span class="arrow">→</span>
+    <section id="features">
+      <h2>How SceneShift works</h2>
+      <p class="section-lead">Built for the apps and websites you reopen on autopilot—TikTok, Instagram, YouTube, X, Reddit, and Safari feeds.</p>
+      <div class="cards">
+        <a href="walk-to-unlock.html">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 16c-2-4 0-10 3-10s3 5 2 9zM5 18l5-1v3H6zM15 11c-2-5-1-9 2-9s4 5 3 10zM15 13l5 1-1 3h-4z"/></svg>
+          <span aria-hidden="true">↗</span>
+          <h3>Walk to unlock</h3>
+          <p>Walk 100 steps with your iPhone before unlocking extra time, or leave the app closed once you’ve moved on.</p>
         </a>
-        <a href="./support.html">
-          <span>技术支持与常见问题<span class="sub">开启 Safari 扩展、订阅管理与联系我们</span></span>
-          <span class="arrow">→</span>
+        <a href="stop-doomscrolling.html">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 3h8q2 0 2 2v14q0 2-2 2H8q-2 0-2-2V5q0-2 2-2M10 9v5m4-5v5"/></svg>
+          <span aria-hidden="true">↗</span>
+          <h3>Stop doomscrolling</h3>
+          <p>Put your phone face down for 60 seconds or look into the distance for 5 seconds to break late-night scrolling.</p>
         </a>
-        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">
-          <span>使用条款（Apple 标准 EULA）<span class="sub">Apple 标准许可应用程序最终用户许可协议</span></span>
-          <span class="arrow">↗</span>
+        <a href="screen-time-limit.html">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9v9l6 3M16 4h.1M19 7h.1M21 10h.1"/></svg>
+          <span aria-hidden="true">↗</span>
+          <h3>Shared daily limit</h3>
+          <p>Combine selected iPhone apps and Safari websites into one daily time budget so switching to the browser doesn’t cheat your limit.</p>
         </a>
       </div>
-      <footer>联系邮箱：<a href="mailto:wwt990831@gmail.com" style="color: inherit;">wwt990831@gmail.com</a></footer>
     </section>
 
-    <section data-lang="zh-Hant">
-      <h1>走出無意識滑手機。</h1>
-      <p class="lead">100% 本機運行的螢幕使用時間與 Safari 網站共用額度，用真實世界的微儀式溫和打斷沉迷。</p>
-      <div class="card">
-        <a href="./privacy.html">
-          <span>隱私權政策<span class="sub">100% 本機運行、無需帳號、零追蹤</span></span>
-          <span class="arrow">→</span>
-        </a>
-        <a href="./support.html">
-          <span>技術支援與常見問題<span class="sub">開啟 Safari 擴充功能、訂閱管理與聯絡我們</span></span>
-          <span class="arrow">→</span>
-        </a>
-        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">
-          <span>使用條款（Apple 標準 EULA）<span class="sub">Apple 標準授權應用程式終端使用者授權合約</span></span>
-          <span class="arrow">↗</span>
-        </a>
+    <section class="band">
+      <h2>A gentler loop that actually sticks</h2>
+      <p class="section-lead">Instead of an easy-to-ignore popup, SceneShift inserts a brief physical reset so you make a conscious choice.</p>
+      <div class="loop">
+        <article class="loop-card">
+          <div class="loop-num">Step 01</div>
+          <h3>Set one daily budget</h3>
+          <p>Pick your distracting apps and add matching Safari websites. Watch your remaining minutes on one clean dial, or tap Focus Now to lock early.</p>
+          <div class="mini-phone"><img src="assets/allowance.png" alt="Setting a 30-minute daily screen time allowance in SceneShift" width="598" height="1300" loading="lazy"></div>
+        </article>
+        <article class="loop-card">
+          <div class="loop-num">Step 02</div>
+          <h3>Take a real-world break</h3>
+          <p>When time runs out, apps pause. Walk 100 steps, look at a distant object for 5 seconds, or rest your iPhone face down for 60 seconds.</p>
+          <div class="mini-phone"><img src="assets/walk.png" alt="Walk 100 Steps break counter at 68 of 100 steps" width="598" height="1300" loading="lazy"></div>
+        </article>
+        <article class="loop-card">
+          <div class="loop-num">Step 03</div>
+          <h3>Choose what comes next</h3>
+          <p>After the pause, pick a real-life suggestion and leave the phone down—or unlock a timed 15-minute window that auto-relocks.</p>
+          <div class="mini-phone"><img src="assets/choice.png" alt="SceneShift choice screen offering real-life alternatives or a timed 15-minute unlock" width="598" height="1300" loading="lazy"></div>
+        </article>
       </div>
-      <footer>聯絡信箱：<a href="mailto:wwt990831@gmail.com" style="color: inherit;">wwt990831@gmail.com</a></footer>
     </section>
 
-    <section data-lang="ja">
-      <h1>無意識なスクロールから抜け出そう。</h1>
-      <p class="lead">完全オンデバイスで動作するスクリーンタイム＆Safari 共有制限と、現実世界に戻るための小さな儀式。</p>
-      <div class="card">
-        <a href="./privacy.html">
-          <span>プライバシーポリシー<span class="sub">完全オンデバイス、アカウント不要、トラッキングなし</span></span>
-          <span class="arrow">→</span>
-        </a>
-        <a href="./support.html">
-          <span>サポート＆よくある質問<span class="sub">Safari 機能拡張の設定、サブスクリプション管理、お問い合わせ</span></span>
-          <span class="arrow">→</span>
-        </a>
-        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">
-          <span>利用規約（Apple 標準 EULA）<span class="sub">Apple 標準ライセンスアプリケーションエンドユーザー使用許諾契約</span></span>
-          <span class="arrow">↗</span>
-        </a>
+    <section class="band">
+      <h2>Why SceneShift instead of default Screen Time?</h2>
+      <div class="compare-grid">
+        <div class="compare-card">
+          <h3>iOS Screen Time alone</h3>
+          <ul>
+            <li>One tap on “Ignore Limit for 15 Minutes” becomes muscle memory.</li>
+            <li>Switching from an app to its Safari website easily bypasses your budget.</li>
+            <li>No physical interruption to break the dopamine loop.</li>
+          </ul>
+        </div>
+        <div class="compare-card highlight">
+          <h3>SceneShift on iPhone</h3>
+          <ul>
+            <li>Requires a real-world action (Walk 100 Steps, Look Far 5s, or Put Down 60s) before unlocking more time.</li>
+            <li>One shared daily allowance across selected iPhone apps and Safari websites.</li>
+            <li>Optional Strict Anti-Bypass blocks uninstalling apps or changing Date &amp; Time.</li>
+            <li>Tracks time regained, 16-week progress streaks, and offline Real Life activities locally.</li>
+          </ul>
+        </div>
       </div>
-      <footer>お問い合わせ：<a href="mailto:wwt990831@gmail.com" style="color: inherit;">wwt990831@gmail.com</a></footer>
+    </section>
+
+    <section class="band">
+      <h2>Private by design</h2>
+      <div class="trust-grid">
+        <div class="trust-item">
+          <strong>100% on-device limits</strong>
+          <p>Powered by Apple Family Controls and Safari Web Extensions. Your app choices and sites stay on your iPhone.</p>
+        </div>
+        <div class="trust-item">
+          <strong>No account needed</strong>
+          <p>Start in under a minute with no email signup, cloud profile, or cross-app tracking.</p>
+        </div>
+        <div class="trust-item">
+          <strong>No photos saved</strong>
+          <p>Look Far 5s reads optical focus in memory only; Put Down 60s needs neither camera nor motion access.</p>
+        </div>
+        <div class="trust-item">
+          <strong>7-day free trial</strong>
+          <p>Try SceneShift Pro free for 7 days with an optional local reminder before renewal. Cancel anytime in Apple Settings.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <h2>Common questions</h2>
+      <div class="faq-list">
+        <details open>
+          <summary>How is SceneShift different from Apple’s built-in Screen Time?</summary>
+          <p>Apple Screen Time makes it effortless to tap Ignore Limit without thinking. SceneShift pairs Apple’s native blocking with a shared app + Safari daily budget and a short physical pause—so you step out of autopilot before deciding whether to unlock more time.</p>
+        </details>
+        <details>
+          <summary>Does SceneShift have a free trial?</summary>
+          <p>Yes. SceneShift Pro subscription plans include a 7-day free trial, and you can enable a local reminder two days before the trial ends. A one-time Lifetime option is also available.</p>
+        </details>
+        <details>
+          <summary>What if I’m at a desk or in bed and can’t walk 100 steps?</summary>
+          <p>You can switch rituals anytime. Choose <strong>Look Far 5s</strong> to rest your eyes at a desk, or <strong>Put Down 60s</strong> to place your iPhone face down for a minute—no camera or motion permissions required.</p>
+        </details>
+        <details>
+          <summary>Can I block both an app and its Safari website together?</summary>
+          <p>Yes. Enable the SceneShift Safari Extension once in iOS Settings, add the sites you visit in Safari, and they will draw from the exact same daily minutes as your selected iPhone apps. <a href="screen-time-limit.html">See how the shared limit works</a>.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="cta-band">
+        <div>
+          <h2>Take back the minutes you didn’t mean to scroll.</h2>
+          <p>Set your first shared daily limit in less than a minute. Private, local, and built for iPhone.</p>
+        </div>
+        <div>
+          <a class="download" href="https://apps.apple.com/app/id6840487807?ct=web_home&mt=8"><svg aria-hidden="true" viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M17 1c0 2.5-2.1 5-4.6 5 0-2.5 2-4.8 4.6-5M21 8c-4 2.6-3.4 7.3.6 9-1 2.7-3 6-5.1 6-1.6 0-2.3-1-4.1-1s-2.8 1-4.1 1C5 23 .5 14.3 3 9.5 4.2 7.1 6.5 6 8.5 6c1.5 0 3 1.1 4 1.1 1.3 0 5.2-2.8 8.5.9"/></svg><span><small>Download on the</small>App Store</span></a>
+          <span class="note">iOS 17+ · 7-day free trial</span>
+        </div>
+      </div>
     </section>
   </main>
 
-  <script>
-    (function () {
-      var supported = ['en', 'zh-Hans', 'zh-Hant', 'ja'];
-      var titles = {
-        'en': 'SceneShift — Mindful App & Safari Blocker',
-        'zh-Hans': 'SceneShift — 温和防沉迷与共享限额',
-        'zh-Hant': 'SceneShift — 溫和防沉迷與共用額度',
-        'ja': 'SceneShift — マインドフルなアプリ＆Safari制限'
-      };
-      function detectLang() {
-        var params = new URLSearchParams(window.location.search);
-        var q = params.get('lang');
-        if (supported.indexOf(q) !== -1) return q;
-        try {
-          var saved = localStorage.getItem('sceneshift_lang');
-          if (supported.indexOf(saved) !== -1) return saved;
-        } catch (e) {}
-        var nav = (navigator.language || 'en').toLowerCase();
-        if (nav.indexOf('zh-hant') === 0 || nav.indexOf('zh-tw') === 0 || nav.indexOf('zh-hk') === 0 || nav.indexOf('zh-mo') === 0) return 'zh-Hant';
-        if (nav.indexOf('zh') === 0) return 'zh-Hans';
-        if (nav.indexOf('ja') === 0) return 'ja';
-        return 'en';
-      }
-      function applyLang(lang, persist) {
-        if (supported.indexOf(lang) === -1) lang = 'en';
-        document.documentElement.lang = lang;
-        document.title = titles[lang];
-        document.querySelectorAll('[data-lang]').forEach(function (el) {
-          el.classList.toggle('active', el.getAttribute('data-lang') === lang);
-        });
-        document.querySelectorAll('[data-set-lang]').forEach(function (btn) {
-          btn.classList.toggle('active', btn.getAttribute('data-set-lang') === lang);
-        });
-        if (persist) {
-          try { localStorage.setItem('sceneshift_lang', lang); } catch (e) {}
-        }
-      }
-      document.querySelectorAll('[data-set-lang]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          applyLang(btn.getAttribute('data-set-lang'), true);
-        });
-      });
-      applyLang(detectLang(), false);
-    })();
-  </script>
+  <footer>
+    <a class="brand" href="index.html">SceneShift</a>
+    <a href="support.html">Support</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms</a>
+  </footer>
 </body>
 </html>
